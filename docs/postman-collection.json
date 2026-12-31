@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Cleanomatics AI Task Management System",
+    "description": "REST API and Agentic AI Task Assistant endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "List Tasks (with filters)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?priority=high&sortBy=dueDate&sortOrder=asc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks"],
+          "query": [
+            { "key": "priority", "value": "high" },
+            { "key": "sortBy", "value": "dueDate" },
+            { "key": "sortOrder", "value": "asc" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/1"
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Audit OAuth token refresh flow\",\n  \"description\": \"Verify refresh token rotation handles concurrent tabs cleanly.\",\n  \"status\": \"pending\",\n  \"priority\": \"high\",\n  \"dueDate\": \"2026-11-05\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in_progress\",\n  \"priority\": \"high\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks/2"
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/3"
+      }
+    },
+    {
+      "name": "Assistant Chat — Knowledge Base Question",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"What is the difference between medium and high priority?\",\n  \"confirm\": false,\n  \"pendingActionId\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/assistant/chat"
+      }
+    },
+    {
+      "name": "Assistant Chat — Policy + Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "postman-create-login-bug-1" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Create a task to fix the login bug and tell me what priority it should be\",\n  \"confirm\": false,\n  \"pendingActionId\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/assistant/chat"
+      }
+    },
+    {
+      "name": "Assistant Chat — Delete (Step 1: Pending Confirmation)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Delete task 3\",\n  \"confirm\": false,\n  \"pendingActionId\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/assistant/chat"
+      }
+    },
+    {
+      "name": "Assistant Chat — Delete (Step 2: Confirm)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Confirm delete\",\n  \"confirm\": true,\n  \"pendingActionId\": \"REPLACE_WITH_PENDING_ACTION_ID\"\n}"
+        },
+        "url": "{{baseUrl}}/api/assistant/chat"
+      }
+    }
+  ]
+}
