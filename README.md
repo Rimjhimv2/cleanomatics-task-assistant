@@ -155,4 +155,7 @@ Because all legitimate policy queries score `>= 0.3807` while even tricky out-of
 - **Sequential integer string IDs (`"1"`, `"2"`, ...):** Chosen over UUIDs so human commands like `"Delete task 3"` and `"Delete task 9999"` work naturally in chat while remaining valid string identifiers in the REST API.
 - **TF-IDF section cosine vs vector embeddings:** TF-IDF requires zero external embedding API keys and runs deterministically offline, trading away deep semantic synonym matching (e.g., `"urgent"` vs `"immediate"` unless phrased near domain terms) for reliability and zero cold-start failures.
 - **Single-turn assistant requests:** The `POST /api/assistant/chat` contract takes one user message plus optional `confirm` and `pendingActionId` per request rather than maintaining unbounded server-side chat sessions, keeping state focused on pending confirmations and idempotency.
-- **Screenshots / demo:** A verified screenshot of the dashboard and assistant panel is saved at [docs/screenshots/dashboard-assistant.png](docs/screenshots/dashboard-assistant.png).
+- **Screenshots / demo:** Verified screenshots are included in `docs/screenshots/`:
+  - Light mode dashboard + assistant confirmation prompt: [docs/screenshots/light-dashboard-assistant.png](docs/screenshots/light-dashboard-assistant.png)
+  - Dark mode dashboard + completed tool actions: [docs/screenshots/dashboard-assistant.png](docs/screenshots/dashboard-assistant.png)
+  - Swagger / OpenAPI documentation: [docs/screenshots/swagger-api-docs.png](docs/screenshots/swagger-api-docs.png)
